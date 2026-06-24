@@ -1,0 +1,333 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(5, 5, 7, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav.scrolled {
+  background: rgba(5, 5, 7, 0.92);
+  box-shadow: 0 1px 0 var(--film-border);
+}
+
+/* Sprocket holes — actual film strip perforations */
+.sprocketTrack {
+  display: flex;
+  gap: 20px;
+  padding: 0 var(--space-4);
+  height: 6px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.sprocket {
+  width: 8px;
+  height: 4px;
+  background: var(--kodak-shadow);
+  border-radius: 1px;
+  flex-shrink: 0;
+  opacity: 0.4;
+}
+
+.nav.scrolled .sprocketTrack {
+  height: 3px;
+}
+
+.nav.scrolled .sprocket {
+  height: 2px;
+  width: 6px;
+}
+
+/* Inner */
+.inner {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+/* Logo — Film Reel */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.reelIcon {
+  width: 36px;
+  height: 36px;
+  position: relative;
+}
+
+.reelOuter {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--projector-gold);
+  border-radius: 50%;
+  position: relative;
+  animation: reelSpin 8s linear infinite;
+}
+
+.reelInner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: var(--projector-gold);
+  border-radius: 50%;
+}
+
+.reelSpoke {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--projector-gold);
+  transform-origin: left center;
+}
+
+.reelSpoke { transform: translate(0, -50%) rotate(0deg); }
+.reelSpoke2 { transform: translate(0, -50%) rotate(120deg); }
+.reelSpoke3 { transform: translate(0, -50%) rotate(240deg); }
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logoEn {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--kodak-cream);
+  letter-spacing: -0.02em;
+}
+
+.logoKn {
+  font-family: var(--font-kannada);
+  font-size: 0.7rem;
+  color: var(--projector-warm);
+  letter-spacing: 0.05em;
+}
+
+/* Nav Links */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.navLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: var(--space-2) var(--space-4);
+  position: relative;
+  text-decoration: none;
+  transition: all var(--t-fast);
+}
+
+.linkKn {
+  font-family: var(--font-kannada);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--kodak-faded);
+  transition: color var(--t-fast);
+}
+
+.linkEn {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--kodak-shadow);
+  transition: color var(--t-fast);
+}
+
+.navLink:hover .linkKn {
+  color: var(--kodak-cream);
+}
+
+.navLink:hover .linkEn {
+  color: var(--kodak-muted);
+}
+
+.navLink.active .linkKn {
+  color: var(--projector-gold);
+}
+
+.navLink.active .linkEn {
+  color: var(--projector-warm);
+}
+
+.activeDot {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--projector-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--projector-gold);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.signIn {
+  color: var(--kodak-faded) !important;
+  font-size: var(--text-sm);
+}
+
+.btnSubtext {
+  font-size: 0.6rem;
+  opacity: 0.7;
+  margin-left: var(--space-1);
+}
+
+/* Burger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: var(--space-2);
+  z-index: 300;
+}
+
+.burger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--kodak-cream);
+  transition: all var(--t-fast);
+}
+
+.burgerOpen span:nth-child(1) { transform: rotate(45deg) translateY(4.5px) translateX(4.5px); }
+.burgerOpen span:nth-child(2) { opacity: 0; }
+.burgerOpen span:nth-child(3) { transform: rotate(-45deg) translateY(-4.5px) translateX(4.5px); }
+
+/* Mobile */
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 7, 0.7);
+  z-index: 250;
+  animation: fadeIn 0.3s ease;
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 90vw;
+  background: var(--film-surface);
+  border-left: 1px solid var(--film-border);
+  z-index: 260;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobileOpen { transform: translateX(0); }
+
+.mobileContent {
+  padding: var(--space-16) var(--space-8) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+}
+
+.mobileHeader {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--film-border);
+}
+
+.mobileHeaderKn {
+  font-family: var(--font-kannada);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--projector-gold);
+}
+
+.mobileHeaderEn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--kodak-shadow);
+  letter-spacing: 0.2em;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: all var(--t-fast);
+}
+
+.mobileLink:hover, .mobileLink.active {
+  background: var(--projector-flare);
+}
+
+.mobileLinkNum {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--kodak-shadow);
+  width: 24px;
+}
+
+.mobileLinkKn {
+  display: block;
+  font-family: var(--font-kannada);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--kodak-cream);
+}
+
+.mobileLinkEn {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--kodak-faded);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.mobileLink.active .mobileLinkKn { color: var(--projector-gold); }
+
+.mobileActions {
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+  .navLinks, .actions { display: none; }
+  .burger { display: flex; }
+}

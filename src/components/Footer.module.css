@@ -1,0 +1,254 @@
+.footer {
+  margin-top: var(--space-32);
+  position: relative;
+}
+
+/* ===== FILM STRIP DIVIDER ===== */
+.filmStrip {
+  background: var(--film-dark);
+  border-top: 1px solid var(--kodak-shadow);
+  border-bottom: 1px solid var(--kodak-shadow);
+  overflow: hidden;
+}
+
+.sprocketRow {
+  display: flex;
+  gap: 22px;
+  padding: 0 var(--space-2);
+  height: 6px;
+  align-items: center;
+}
+
+.sprocket {
+  width: 10px;
+  height: 3px;
+  background: var(--kodak-shadow);
+  border-radius: 1px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.stripContent {
+  padding: var(--space-1) 0;
+  overflow: hidden;
+}
+
+.marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marqueeScroll 40s linear infinite;
+  font-family: var(--font-kannada);
+  font-size: var(--text-xs);
+  color: var(--kodak-faded);
+  letter-spacing: 0.08em;
+}
+
+.marquee span {
+  flex-shrink: 0;
+}
+
+/* ===== END CREDITS ===== */
+.credits {
+  padding: var(--space-20) 0 var(--space-12);
+  background: var(--film-black);
+}
+
+.creditsLayout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--space-12);
+}
+
+.creditLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--projector-warm);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(232, 179, 65, 0.15);
+}
+
+/* Brand */
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.brandLogo {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--kodak-cream);
+}
+
+.brandKn {
+  font-family: var(--font-kannada);
+  font-size: var(--text-sm);
+  color: var(--projector-warm);
+}
+
+.brandDesc {
+  font-family: var(--font-kannada);
+  font-size: var(--text-sm);
+  color: var(--kodak-faded);
+  line-height: 1.6;
+}
+
+.brandDescEn {
+  font-size: var(--text-sm);
+  color: var(--kodak-shadow);
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.newsletter {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.emailInput {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  background: var(--film-card);
+  border: 1px solid var(--film-border);
+  border-radius: var(--radius-md);
+  color: var(--kodak-cream);
+}
+
+.emailInput:focus {
+  border-color: var(--projector-gold);
+  outline: none;
+}
+
+/* Credit Columns */
+.creditCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.creditLink {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-kannada);
+  font-size: var(--text-sm);
+  color: var(--kodak-faded);
+  transition: color 300ms ease;
+  text-decoration: none;
+}
+
+.creditLink span {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  color: var(--kodak-shadow);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 300ms ease;
+}
+
+.creditLink:hover {
+  color: var(--projector-gold);
+}
+
+.creditLink:hover span {
+  color: var(--projector-warm);
+}
+
+/* ===== BOTTOM BAR ===== */
+.bottom {
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--film-border);
+  background: var(--film-black);
+}
+
+.bottomInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.production {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.productionLine {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-style: italic;
+  color: var(--kodak-shadow);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.productionBrand {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--kodak-muted);
+  letter-spacing: 0.1em;
+}
+
+.productionYear {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--kodak-shadow);
+  letter-spacing: 0.3em;
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--kodak-shadow);
+}
+
+.bottomLink {
+  cursor: pointer;
+  transition: color 200ms;
+}
+
+.bottomLink:hover {
+  color: var(--kodak-faded);
+}
+
+.bottomSep {
+  opacity: 0.3;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .creditsLayout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 768px) {
+  .creditsLayout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .bottomInner {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
